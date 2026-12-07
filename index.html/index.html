@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d18;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ padding:25px 15px;
+}
+h1{color:#35d9ff;font-size:32px}
+.circle{
+ width:130px;height:130px;
+ border:3px solid #35d9ff;
+ border-radius:50%;
+ margin:35px auto;
+ display:grid;
+ place-items:center;
+ box-shadow:0 0 30px #087da8;
+ font-size:55px;
+}
+#chat{
+ max-width:500px;
+ margin:auto;
+ background:#111b2c;
+ padding:15px;
+ border-radius:15px;
+ min-height:180px;
+ text-align:left;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+input{
+ width:65%;
+ padding:13px;
+ border-radius:10px;
+ border:0;
+ margin-top:15px;
+}
+button{
+ padding:13px 16px;
+ border:0;
+ border-radius:10px;
+ background:#08b9df;
+ color:#00121b;
+ font-weight:bold;
+ margin:5px;
+}
+</style>
+</head>
+<body>
+
+<h1>🤖 JARVIS AI</h1>
+<p>Your Personal AI Assistant</p>
+
+<div class="circle">🤖</div>
+
+<div id="chat">
+नमस्ते! मैं JARVIS हूँ।
+आप मुझसे क्या पूछना चाहते हैं?
+</div>
+
+<input id="question" placeholder="अपना सवाल लिखें">
+
+<button onclick="ask()">Send</button>
+<button onclick="speak()">🎤 Voice</button>
+
+<script>
+function ask(){
+ let q=document.getElementById('question').value.trim();
+ if(!q)return;
+
+ document.getElementById('chat').innerText=
+ 'आप: '+q+
+ '\n\nJARVIS: नमस्ते! आपका सवाल प्राप्त हुआ। वास्तविक AI इंजन जोड़ने पर मैं बुद्धिमान जवाब दे सकूँगा।';
+
+ document.getElementById('question').value='';
+}
+
+function speak(){
+ const SpeechRecognition =
+ window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+ alert('Voice Recognition उपलब्ध नहीं है।');
+ return;
+ }
+
+ let r=new SpeechRecognition();
+ r.lang='hi-IN';
+
+ r.onresult=function(e){
+ document.getElementById('question').value=
+ e.results[0][0].transcript;
+ ask();
+ };
+
+ r.start();
+}
+</script>
+
+</body>
+</html>
